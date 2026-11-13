@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Git & GitHub Präsentation</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #1a1a2e;
+      color: #eee;
+      overflow: hidden;
+    }
+    
+    .slide {
+      width: 100vw;
+      height: 100vh;
+      display: none;
+      position: relative;
+      padding: 40px;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    }
+    
+    .slide.active {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .slide-title {
+      position: absolute;
+      top: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 2rem;
+      color: #e94560;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+    }
+    
+    .slide-number {
+      position: absolute;
+      bottom: 20px;
+      right: 30px;
+      font-size: 1.5rem;
+      color: #555;
+    }
+    
+    /* Navigation */
+    .nav {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+      z-index: 1000;
+    }
+    
+    .nav-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #555;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    
+    .nav-dot.active {
+      background: #e94560;
+      transform: scale(1.3);
+    }
+    
+    /* Slide 1: Git Basics - Commands */
+    .commands-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-top: 60px;
+    }
+    
+    .command-card {
+      background: linear-gradient(145deg, #0f3460, #16213e);
+      border-radius: 15px;
+      padding: 25px;
+      text-align: center;
+      border: 2px solid #e94560;
+      min-width: 200px;
+    }
+    
+    .command-icon {
+      font-size: 3rem;
+      margin-bottom: 15px;
+    }
+    
+    .command-name {
+      font-size: 1.3rem;
+      color: #e94560;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+    
+    .command-desc {
+      font-size: 0.85rem;
+      color: #aaa;
+    }
+    
+    /* Slide 2: Git Flow Visual */
+    .git-flow-diagram {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-top: 40px;
+    }
+    
+    .commit-node {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: #e94560;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 0.9rem;
+      position: relative;
+      animation: pulse 2s infinite;
+    }
+    
+    .commit-node.feature {
+      background: #4ecca3;
+    }
+    
+    .commit-node.merge {
+      background: #ffd700;
+      width: 80px;
+      height: 80px;
+    }
+    
+    .commit-line {
+      width: 80px;
+      height: 4px;
+      background: #e94560;
+    }
+    
+    .branch-line {
+      position: absolute;
+      height: 4px;
+      background: #4ecca3;
+      transform-origin: left center;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(233,69,96,0.5); }
+      50% { transform: scale(1.05); box-shadow: 0 0 30px rgba(233,69,96,0.8); }
+    }
+    
+    /* Slide 3: Branching Strategy - Git Flow */
+    .strategy-container {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      margin-top: 40px;
+      width: 100%;
+      max-width: 1000px;
+    }
+    
+    .strategy-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    
+    .branch-bar {
+      height: 50px;
+      border-radius: 25px;
+      display: flex;
+      align-items: center;
+      padding: 0 25px;
+      font-weight: bold;
+      position: relative;
+    }
+    
+    .main-branch {
+      background: linear-gradient(90deg, #e94560, #c73e54);
+      width: 100%;
+    }
+    
+    .develop-branch {
+      background: linear-gradient(90deg, #4ecca3, #3db892);
+      width: 90%;
+    }
+    
+    .feature-branch {
+      background: linear-gradient(90deg, #6c5ce7, #5b4cdb);
+      width: 60%;
+      margin-left: 10%;
+    }
+    
+    .release-branch {
+      background: linear-gradient(90deg, #ffd700, #e6c200);
+      width: 70%;
+      color: #333;
+    }
+    
+    .hotfix-branch {
+      background: linear-gradient(90deg, #ff7675, #d63031);
+      width: 50%;
+    }
+    
+    .branch-label {
+      position: absolute;
+      left: 15px;
+      font-size: 0.9rem;
+      color: #fff;
+    }
+    
+    /* Slide 4: GitHub Flow */
+    .github-flow-steps {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      margin-top: 60px;
+      width: 100%;
+    }
+    
+    .step {
+      text-align: center;
+      position: relative;
+    }
+    
+    .step-circle {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #0f3460, #16213e);
+      border: 3px solid #58a6ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      margin: 0 auto 15px;
+      transition: all 0.3s;
+    }
+    
+    .step-circle:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 30px rgba(88,166,255,0.5);
+    }
+    
+    .step-text {
+      font-size: 0.85rem;
+      color: #aaa;
+      max-width: 120px;
+    }
+    
+    .step-arrow {
+      font-size: 2rem;
+      color: #58a6ff;
+    }
+    
+    /* Slide 5: GitHub */
+    .github-showcase {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 40px;
+      margin-top: 40px;
+    }
+    
+    .github-feature {
+      background: linear-gradient(145deg, #0d1117, #161b22);
+      border-radius: 15px;
+      padding: 30px;
+      border: 1px solid #30363d;
+      text-align: center;
+    }
+    
+    .github-logo {
+      font-size: 4rem;
+      margin-bottom: 20px;
+    }
+    
+    .feature-icon {
+      font-size: 3rem;
+      margin-bottom: 15px;
+    }
+    
+    .feature-title {
+      font-size: 1.2rem;
+      color: #58a6ff;
+      margin-bottom: 10px;
+    }
+    
+    .feature-desc {
+      font-size: 0.85rem;
+      color: #8b949e;
+    }
+    
+    /* Slide 6: GitHub Actions */
+    .actions-workflow {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      margin-top: 40px;
+    }
+    
+    .workflow-box {
+      background: linear-gradient(145deg, #1e3a5f, #0d1117);
+      border-radius: 10px;
+      padding: 20px 40px;
+      border: 2px solid #238636;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    
+    .workflow-icon {
+      font-size: 2.5rem;
+    }
+    
+    .workflow-content {
+      text-align: left;
+    }
+    
+    .workflow-title {
+      font-size: 1.1rem;
+      color: #238636;
+      margin-bottom: 5px;
+    }
+    
+    .workflow-desc {
+      font-size: 0.8rem;
+      color: #8b949e;
+    }
+    
+    .actions-triggers {
+      display: flex;
+      gap: 15px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    
+    .trigger-badge {
+      background: #238636;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .trigger-icon {
+      font-size: 1rem;
+    }
+    
+    /* Code styling */
+    code {
+      background: #0d1117;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-family: 'Fira Code', monospace;
+      color: #7ee787;
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- Slide 1: Git Basics -->
+  <div class="slide active" id="slide1">
+    <div class="slide-title">Git Basics</div>
+    
+    <div class="commands-grid">
+      <div class="command-card">
+        <div class="command-icon">🌿</div>
+        <div class="command-name">branch</div>
+        <div class="command-desc">Zweig erstellen<br><code>git branch feature</code></div>
+      </div>
+      
+      <div class="command-card">
+        <div class="command-icon">🔄</div>
+        <div class="command-name">checkout</div>
+        <div class="command-desc">Zweig wechseln<br><code>git checkout feature</code></div>
+      </div>
+      
+      <div class="command-card">
+        <div class="command-icon">🔀</div>
+        <div class="command-name">merge</div>
+        <div class="command-desc">Zweige vereinen<br><code>git merge feature</code></div>
+      </div>
+      
+      <div class="command-card">
+        <div class="command-icon">⚡</div>
+        <div class="command-name">rebase</div>
+        <div class="command-desc">Historie umschreiben<br><code>git rebase main</code></div>
+      </div>
+      
+      <div class="command-card">
+        <div class="command-icon">🍒</div>
+        <div class="command-name">cherry-pick</div>
+        <div class="command-desc">Einzelnen Commit übernehmen<br><code>git cherry-pick abc123</code></div>
+      </div>
+      
+      <div class="command-card">
+        <div class="command-icon">📦</div>
+        <div class="command-name">stash</div>
+        <div class="command-desc">Änderungen parken<br><code>git stash</code></div>
+      </div>
+    </div>
+    
+    <div class="slide-number">1/7</div>
+  </div>
+  
+  <!-- Slide 2: Git Flow Visual -->
+  <div class="slide" id="slide2">
+    <div class="slide-title">Git Flow Visualisiert</div>
+    
+    <svg width="900" height="300" style="margin-top: 40px;">
+      <!-- Main branch -->
+      <line x1="50" y1="150" x2="850" y2="150" stroke="#e94560" stroke-width="4"/>
+      
+      <!-- Develop branch -->
+      <line x1="150" y1="150" x2="150" y2="200" stroke="#4ecca3" stroke-width="3"/>
+      <line x1="150" y1="200" x2="750" y2="200" stroke="#4ecca3" stroke-width="3"/>
+      <line x1="750" y1="200" x2="750" y2="150" stroke="#4ecca3" stroke-width="3"/>
+      
+      <!-- Feature branch -->
+      <line x1="250" y1="200" x2="250" y2="250" stroke="#6c5ce7" stroke-width="2"/>
+      <line x1="250" y1="250" x2="450" y2="250" stroke="#6c5ce7" stroke-width="2"/>
+      <line x1="450" y1="250" x2="450" y2="200" stroke="#6c5ce7" stroke-width="2"/>
+      
+      <!-- Hotfix branch -->
+      <line x1="550" y1="150" x2="550" y2="100" stroke="#ff7675" stroke-width="2"/>
+      <line x1="550" y1="100" x2="650" y2="100" stroke="#ff7675" stroke-width="2"/>
+      <line x1="650" y1="100" x2="650" y2="150" stroke="#ff7675" stroke-width="2"/>
+      
+      <!-- Commit nodes -->
+      <circle cx="50" cy="150" r="20" fill="#e94560"/>
+      <text x="50" y="155" text-anchor="middle" fill="white" font-size="12">v1.0</text>
+      
+      <circle cx="200" cy="150" r="15" fill="#e94560"/>
+      <text x="200" y="155" text-anchor="middle" fill="white" font-size="10">C1</text>
+      
+      <circle cx="400" cy="150" r="15" fill="#e94560"/>
+      <text x="400" y="155" text-anchor="middle" fill="white" font-size="10">C2</text>
+      
+      <circle cx="600" cy="150" r="25" fill="#ffd700"/>
+      <text x="600" y="155" text-anchor="middle" fill="#333" font-size="10" font-weight="bold">Merge</text>
+      
+      <circle cx="800" cy="150" r="20" fill="#e94560"/>
+      <text x="800" y="155" text-anchor="middle" fill="white" font-size="12">v1.1</text>
+      
+      <!-- Feature commits -->
+      <circle cx="300" cy="250" r="12" fill="#6c5ce7"/>
+      <circle cx="350" cy="250" r="12" fill="#6c5ce7"/>
+      <circle cx="400" cy="250" r="12" fill="#6c5ce7"/>
+      
+      <!-- Labels -->
+      <text x="100" y="140" fill="#e94560" font-size="14">main</text>
+      <text x="200" y="220" fill="#4ecca3" font-size="14">develop</text>
+      <text x="350" y="280" fill="#6c5ce7" font-size="14">feature/login</text>
+      <text x="600" y="80" fill="#ff7675" font-size="14">hotfix/bug</text>
+    </svg>
+    
+    <div style="display: flex; gap: 40px; margin-top: 40px; justify-content: center;">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <div style="width: 20px; height: 20px; background: #e94560; border-radius: 50%;"></div>
+        <span style="color: #aaa;">Main / Production</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <div style="width: 20px; height: 20px; background: #4ecca3; border-radius: 50%;"></div>
+        <span style="color: #aaa;">Develop</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <div style="width: 20px; height: 20px; background: #6c5ce7; border-radius: 50%;"></div>
+        <span style="color: #aaa;">Feature</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <div style="width: 20px; height: 20px; background: #ffd700; border-radius: 50%;"></div>
+        <span style="color: #aaa;">Merge Point</span>
+      </div>
+    </div>
+    
+    <div class="slide-number">2/7</div>
+  </div>
+  
+  <!-- Slide 3: Branching Strategies Overview -->
+  <div class="slide" id="slide3">
+    <div class="slide-title">Branching Strategien</div>
+    
+    <div class="strategy-container">
+      <div style="text-align: center; margin-bottom: 20px;">
+        <span style="color: #aaa; font-size: 0.9rem;">Git Flow — Strukturiert für Release-Zyklen</span>
+      </div>
+      
+      <div class="strategy-row">
+        <div class="branch-bar main-branch">
+          <span class="branch-label">main</span>
+        </div>
+      </div>
+      
+      <div class="strategy-row">
+        <div class="branch-bar develop-branch">
+          <span class="branch-label">develop</span>
+        </div>
+      </div>
+      
+      <div class="strategy-row">
+        <div class="branch-bar feature-branch">
+          <span class="branch-label">feature/*</span>
+        </div>
+      </div>
+      
+      <div class="strategy-row">
+        <div class="branch-bar release-branch">
+          <span class="branch-label">release/*</span>
+        </div>
+      </div>
+      
+      <div class="strategy-row">
+        <div class="branch-bar hotfix-branch">
+          <span class="branch-label">hotfix/*</span>
+        </div>
+      </div>
+    </div>
+    
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; width: 100%; max-width: 900px;">
+      <div style="background: rgba(233,69,96,0.2); padding: 15px; border-radius: 10px; border-left: 3px solid #e94560;">
+        <div style="color: #e94560; font-weight: bold; margin-bottom: 5px;">📌 main</div>
+        <div style="font-size: 0.8rem; color: #aaa;">Produktionscode, Version Tags</div>
+      </div>
+      <div style="background: rgba(78,204,163,0.2); padding: 15px; border-radius: 10px; border-left: 3px solid #4ecca3;">
+        <div style="color: #4ecca3; font-weight: bold; margin-bottom: 5px;">🔧 develop</div>
+        <div style="font-size: 0.8rem; color: #aaa;">Integration aller Features</div>
+      </div>
+      <div style="background: rgba(108,92,231,0.2); padding: 15px; border-radius: 10px; border-left: 3px solid #6c5ce7;">
+        <div style="color: #6c5ce7; font-weight: bold; margin-bottom: 5px;">✨ feature/*</div>
+        <div style="font-size: 0.8rem; color: #aaa;">Neue Funktionen</div>
+      </div>
+    </div>
+    
+    <div class="slide-number">3/7</div>
+  </div>
+  
+  <!-- Slide 4: GitHub Flow -->
+  <div class="slide" id="slide4">
+    <div class="slide-title">GitHub Flow</div>
+    
+    <div class="github-flow-steps">
+      <div class="step">
+        <div class="step-circle">📥</div>
+        <div class="step-text">main pullen</div>
+      </div>
+      
+      <div class="step-arrow">→</div>
+      
+      <div class="step">
+        <div class="step-circle">🌿</div>
+        <div class="step-text">Branch erstellen</div>
+      </div>
+      
+      <div class="step-arrow">→</div>
+      
+      <div class="step">
+        <div class="step-circle">💻</div>
+        <div class="step-text">Commits pushen</div>
+      </div>
+      
+      <div class="step-arrow">→</div>
+      
+      <div class="step">
+        <div class="step-circle">📋</div>
+        <div class="step-text">Pull Request</div>
+      </div>
+      
+      <div class="step-arrow">→</div>
+      
+      <div class="step">
+        <div class="step-circle">✅</div>
+        <div class="step-text">Review & Merge</div>
+      </div>
+    </div>
+    
+    <div style="margin-top: 60px; text-align: center;">
+      <div style="font-size: 1.2rem; color: #58a6ff; margin-bottom: 20px;">Einfach & Kontinuierlich</div>
+      <div style="display: flex; gap: 30px; justify-content: center; color: #aaa; font-size: 0.9rem;">
+        <span>⚡ Ideal für CI/CD</span>
+        <span>🔄 Häufige Deployments</span>
+        <span>👥 Code Reviews</span>
+      </div>
+    </div>
+    
+    <div class="slide-number">4/7</div>
+  </div>
+  
+  <!-- Slide 5: GitHub -->
+  <div class="slide" id="slide5">
+    <div class="slide-title">GitHub</div>
+    
+    <div class="github-showcase">
+      <div class="github-feature">
+        <div class="github-logo">🐙</div>
+        <div class="feature-title">Repository Hosting</div>
+        <div class="feature-desc">Zentrale Plattform für Git-Repos mit Branch Protection, Tags & Releases</div>
+      </div>
+      
+      <div class="github-feature">
+        <div class="feature-icon">📋</div>
+        <div class="feature-title">Pull Requests</div>
+        <div class="feature-desc">Code Reviews, Comments, Approvals & Merge-Strategien</div>
+      </div>
+      
+      <div class="github-feature">
+        <div class="feature-icon">🐛</div>
+        <div class="feature-title">Issues & Projects</div>
+        <div class="feature-desc">Bug Tracking, Kanban Boards, Milestones & Labels</div>
+      </div>
+      
+      <div class="github-feature">
+        <div class="feature-icon">👥</div>
+        <div class="feature-title">Collaboration</div>
+        <div class="feature-desc">Teams, Organizations, Code Owners & Protected Branches</div>
+      </div>
+      
+      <div class="github-feature">
+        <div class="feature-icon">🔒</div>
+        <div class="feature-title">Security</div>
+        <div class="feature-desc">Dependabot, Security Advisories, Secret Scanning</div>
+      </div>
+      
+      <div class="github-feature">
+        <div class="feature-icon">📊</div>
+        <div class="feature-title">Insights</div>
+        <div class="feature-desc">Analytics, Contribution Graphs, Traffic & Engagement</div>
+      </div>
+    </div>
+    
+    <div class="slide-number">5/7</div>
+  </div>
+  
+  <!-- Slide 6: GitHub Actions -->
+  <div class="slide" id="slide6">
+    <div class="slide-title">GitHub Actions</div>
+    
+    <div class="actions-workflow">
+      <div class="workflow-box">
+        <div class="workflow-icon">⚙️</div>
+        <div class="workflow-content">
+          <div class="workflow-title">Workflow (.yml)</div>
+          <div class="workflow-desc">Automatisierte Pipeline definiert in .github/workflows/</div>
+        </div>
+      </div>
+      
+      <div style="font-size: 2rem; color: #238636;">↓</div>
+      
+      <div class="workflow-box">
+        <div class="workflow-icon">🎯</div>
+        <div class="workflow-content">
+          <div class="workflow-title">Trigger / Event</div>
+          <div class="workflow-desc">push, pull_request, schedule, manual, webhook</div>
+        </div>
+      </div>
+      
+      <div style="font-size: 2rem; color: #238636;">↓</div>
+      
+      <div class="workflow-box">
+        <div class="workflow-icon">📦</div>
+        <div class="workflow-content">
+          <div class="workflow-title">Jobs & Steps</div>
+          <div class="workflow-desc">Runner, Actions, Shell Commands, Artifacts</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="actions-triggers">
+      <div class="trigger-badge">
+        <span class="trigger-icon">🔔</span>
+        <span>push</span>
+      </div>
+      <div class="trigger-badge">
+        <span class="trigger-icon">📋</span>
+        <span>pull_request</span>
+      </div>
+      <div class="trigger-badge">
+        <span class="trigger-icon">📅</span>
+        <span>schedule (cron)</span>
+      </div>
+      <div class="trigger-badge">
+        <span class="trigger-icon">🖱️</span>
+        <span>workflow_dispatch</span>
+      </div>
+      <div class="trigger-badge">
+        <span class="trigger-icon">🔗</span>
+        <span>repository_dispatch</span>
+      </div>
+      <div class="trigger-badge">
+        <span class="trigger-icon">🏷️</span>
+        <span>release</span>
+      </div>
+    </div>
+    
+    <div style="margin-top: 40px; background: rgba(35,134,54,0.2); padding: 20px 40px; border-radius: 10px; border: 1px solid #238636;">
+      <div style="color: #238636; font-weight: bold; margin-bottom: 10px;">📝 Beispiel Use Cases</div>
+      <div style="display: flex; gap: 30px; color: #aaa; font-size: 0.9rem;">
+        <span>🧪 CI / Tests</span>
+        <span>🚀 CD / Deployments</span>
+        <span>📦 Package Publishing</span>
+        <span>🔒 Security Scans</span>
+        <span>📧 Notifications</span>
+      </div>
+    </div>
+    
+    <div class="slide-number">6/7</div>
+  </div>
+  
+  <!-- Slide 7: Summary -->
+  <div class="slide" id="slide7">
+    <div class="slide-title">Zusammenfassung</div>
+    
+    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; margin-top: 40px; width: 100%; max-width: 800px;">
+      <div style="background: linear-gradient(145deg, #0f3460, #16213e); padding: 30px; border-radius: 15px; border: 2px solid #e94560;">
+        <div style="font-size: 2rem; margin-bottom: 15px;">🎯</div>
+        <div style="color: #e94560; font-weight: bold; margin-bottom: 10px;">Git Commands</div>
+        <div style="color: #aaa; font-size: 0.9rem; line-height: 1.8;">
+          branch • checkout • merge<br>
+          rebase • cherry-pick • stash
+        </div>
+      </div>
+      
+      <div style="background: linear-gradient(145deg, #0f3460, #16213e); padding: 30px; border-radius: 15px; border: 2px solid #4ecca3;">
+        <div style="font-size: 2rem; margin-bottom: 15px;">📊</div>
+        <div style="color: #4ecca3; font-weight: bold; margin-bottom: 10px;">Branching Strategien</div>
+        <div style="color: #aaa; font-size: 0.9rem; line-height: 1.8;">
+          Git Flow (strukturiert)<br>
+          GitHub Flow (agil)
+        </div>
+      </div>
+      
+      <div style="background: linear-gradient(145deg, #0f3460, #16213e); padding: 30px; border-radius: 15px; border: 2px solid #58a6ff;">
+        <div style="font-size: 2rem; margin-bottom: 15px;">🐙</div>
+        <div style="color: #58a6ff; font-weight: bold; margin-bottom: 10px;">GitHub</div>
+        <div style="color: #aaa; font-size: 0.9rem; line-height: 1.8;">
+          Repos • PRs • Issues<br>
+          Collaboration • Security
+        </div>
+      </div>
+      
+      <div style="background: linear-gradient(145deg, #0f3460, #16213e); padding: 30px; border-radius: 15px; border: 2px solid #238636;">
+        <div style="font-size: 2rem; margin-bottom: 15px;">⚙️</div>
+        <div style="color: #238636; font-weight: bold; margin-bottom: 10px;">GitHub Actions</div>
+        <div style="color: #aaa; font-size: 0.9rem; line-height: 1.8;">
+          Workflows • Triggers<br>
+          CI/CD • Automation
+        </div>
+      </div>
+    </div>
+    
+    <div style="margin-top: 40px; text-align: center; color: #888; font-size: 0.9rem;">
+      Fragen? 🙋
+    </div>
+    
+    <div class="slide-number">7/7</div>
+  </div>
+  
+  <!-- Navigation -->
+  <div class="nav">
+    <div class="nav-dot active" data-slide="1"></div>
+    <div class="nav-dot" data-slide="2"></div>
+    <div class="nav-dot" data-slide="3"></div>
+    <div class="nav-dot" data-slide="4"></div>
+    <div class="nav-dot" data-slide="5"></div>
+    <div class="nav-dot" data-slide="6"></div>
+    <div class="nav-dot" data-slide="7"></div>
+  </div>
+  
+  <script>
+    let currentSlide = 1;
+    const totalSlides = 7;
+    
+    function showSlide(n) {
+      document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-dot').forEach(d => d.classList.remove('active'));
+      
+      document.getElementById('slide' + n).classList.add('active');
+      document.querySelector(`.nav-dot[data-slide="${n}"]`).classList.add('active');
+      currentSlide = n;
+    }
+    
+    // Navigation dots
+    document.querySelectorAll('.nav-dot').forEach(dot => {
+      dot.addEventListener('click', () => {
+        showSlide(parseInt(dot.dataset.slide));
+      });
+    });
+    
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') {
+        showSlide(Math.min(currentSlide + 1, totalSlides));
+      } else if (e.key === 'ArrowLeft') {
+        showSlide(Math.max(currentSlide - 1, 1));
+      } else if (e.key === 'Home') {
+        showSlide(1);
+      } else if (e.key === 'End') {
+        showSlide(totalSlides);
+      }
+    });
+    
+    // Touch support
+    let touchStartX = 0;
+    document.addEventListener('touchstart', e => touchStartX = e.touches[0].clientX);
+    document.addEventListener('touchend', e => {
+      const touchEndX = e.changedTouches[0].clientX;
+      const diff = touchStartX - touchEndX;
+      if (Math.abs(diff) > 50) {
+        if (diff > 0) showSlide(Math.min(currentSlide + 1, totalSlides));
+        else showSlide(Math.max(currentSlide - 1, 1));
+      }
+    });
+  </script>
+</body>
+</html>

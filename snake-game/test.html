@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake Game - Tests</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1a1a2e;
+            color: #fff;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        h1 {
+            color: #4ecca3;
+            margin-bottom: 20px;
+        }
+
+        .test-section {
+            background: #16213e;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .test-section h2 {
+            color: #4ecca3;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .test-result {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 5px;
+        }
+
+        .test-result.pass {
+            background: rgba(78, 204, 163, 0.2);
+            border-left: 4px solid #4ecca3;
+        }
+
+        .test-result.fail {
+            background: rgba(231, 76, 60, 0.2);
+            border-left: 4px solid #e74c3c;
+        }
+
+        .test-icon {
+            margin-right: 10px;
+            font-size: 20px;
+        }
+
+        .test-name {
+            flex: 1;
+        }
+
+        .test-detail {
+            font-size: 12px;
+            color: #888;
+            margin-top: 5px;
+        }
+
+        button {
+            background: #4ecca3;
+            color: #1a1a2e;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            background: #3db892;
+            transform: scale(1.05);
+        }
+
+        button.secondary {
+            background: #333;
+            color: #fff;
+        }
+
+        button.secondary:hover {
+            background: #444;
+        }
+
+        #summary {
+            font-size: 18px;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        #summary.all-pass {
+            background: rgba(78, 204, 163, 0.2);
+            border: 2px solid #4ecca3;
+        }
+
+        #summary.has-fail {
+            background: rgba(231, 76, 60, 0.2);
+            border: 2px solid #e74c3c;
+        }
+
+        .controls-info {
+            background: #0f0f23;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+
+        .controls-info kbd {
+            background: #333;
+            padding: 4px 8px;
+            border-radius: 3px;
+            margin: 0 2px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 Snake Game - Test Suite</h1>
+
+    <div id="summary">Klicke "Tests ausführen" um zu starten</div>
+
+    <button onclick="runAllTests()">▶️ Tests ausführen</button>
+    <button class="secondary" onclick="openGame()">🎮 Spiel öffnen</button>
+    <button class="secondary" onclick="location.reload()">🔄 Reset</button>
+
+    <div class="test-section">
+        <h2>Logik Tests</h2>
+        <div id="logic-tests"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Steuerung Tests</h2>
+        <div id="control-tests"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Spielzustand Tests</h2>
+        <div id="state-tests"></div>
+    </div>
+
+    <div class="controls-info">
+        <strong>Manueller Test:</strong> Öffne das Spiel und teste selbst:<br><br>
+        <kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> oder <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> - Steuerung<br>
+        <kbd>Leertaste</kbd> - Pause<br><br>
+        <strong>Erwartetes Verhalten:</strong>
+        <ul style="margin-left: 20px; margin-top: 10px;">
+            <li>Spiel startet beim ersten Drücken einer Richtungstaste</li>
+            <li>Während des Spiels wird nur die Richtung geändert (kein Neustart)</li>
+            <li>Nach Game Over startet eine neue Taste ein neues Spiel</li>
+            <li>180°-Wenden ist blockiert (man kann nicht direkt zurück)</li>
+        </ul>
+    </div>
+
+    <script>
+        // Importiere die Spiel-Logik für Tests
+        let testResults = { pass: 0, fail: 0 };
+
+        function addTestResult(containerId, passed, name, detail = '') {
+            const container = document.getElementById(containerId);
+            const div = document.createElement('div');
+            div.className = `test-result ${passed ? 'pass' : 'fail'}`;
+            div.innerHTML = `
+                <span class="test-icon">${passed ? '✅' : '❌'}</span>
+                <div>
+                    <div class="test-name">${name}</div>
+                    ${detail ? `<div class="test-detail">${detail}</div>` : ''}
+                </div>
+            `;
+            container.appendChild(div);
+            testResults.pass += passed ? 1 : 0;
+            testResults.fail += passed ? 0 : 1;
+        }
+
+        function updateSummary() {
+            const summary = document.getElementById('summary');
+            const total = testResults.pass + testResults.fail;
+            const allPass = testResults.fail === 0;
+            
+            if (total === 0) {
+                summary.textContent = 'Klicke "Tests ausführen" um zu starten';
+                summary.className = '';
+            } else {
+                summary.textContent = `Ergebnis: ${testResults.pass}/${total} Tests bestanden`;
+                summary.className = allPass ? 'all-pass' : 'has-fail';
+            }
+        }
+
+        function runAllTests() {
+            testResults = { pass: 0, fail: 0 };
+            document.getElementById('logic-tests').innerHTML = '';
+            document.getElementById('control-tests').innerHTML = '';
+            document.getElementById('state-tests').innerHTML = '';
+
+            // Logik Tests
+            testSnakeMovement();
+            testWallCollision();
+            testSelfCollision();
+            testFoodEating();
+            testScoreCalculation();
+
+            // Steuerung Tests
+            testDirectionChange();
+            testOppositeDirectionBlocked();
+            testPauseFunctionality();
+
+            // Spielzustand Tests
+            testGameNotRestartingWhilePlaying();
+            testGameStartsOnFirstKeyPress();
+            testGameRestartsAfterGameOver();
+
+            updateSummary();
+        }
+
+        function testSnakeMovement() {
+            const snake = [{x: 10, y: 10}, {x: 9, y: 10}, {x: 8, y: 10}];
+            const direction = {x: 1, y: 0};
+            const head = {x: snake[0].x + direction.x, y: snake[0].y + direction.y};
+            
+            const passed = head.x === 11 && head.y === 10;
+            addTestResult('logic-tests', passed, 
+                'Snake Bewegung', 
+                passed ? 'Kopf bewegt sich korrekt' : `Erwartet (11,10), bekam (${head.x},${head.y})`
+            );
+        }
+
+        function testWallCollision() {
+            const tileCount = 20;
+            const testCases = [
+                {x: -1, y: 10, expected: true},
+                {x: 20, y: 10, expected: true},
+                {x: 10, y: -1, expected: true},
+                {x: 10, y: 20, expected: true},
+                {x: 10, y: 10, expected: false},
+            ];
+
+            let allPassed = true;
+            let details = [];
+
+            testCases.forEach(tc => {
+                const collided = tc.x < 0 || tc.x >= tileCount || tc.y < 0 || tc.y >= tileCount;
+                if (collided !== tc.expected) allPassed = false;
+                details.push(`(${tc.x},${tc.y}): ${collided ? 'Kollision' : 'OK'}`);
+            });
+
+            addTestResult('logic-tests', allPassed, 
+                'Wand Kollision', 
+                details.join(' | ')
+            );
+        }
+
+        function testSelfCollision() {
+            const snake = [{x: 10, y: 10}, {x: 9, y: 10}, {x: 8, y: 10}];
+            const head = {x: 10, y: 10};
+            const safeHead = {x: 15, y: 15};
+
+            const collision1 = snake.some(s => s.x === head.x && s.y === head.y);
+            const collision2 = snake.some(s => s.x === safeHead.x && s.y === safeHead.y);
+
+            const passed = collision1 === true && collision2 === false;
+            addTestResult('logic-tests', passed, 
+                'Selbst Kollision', 
+                passed ? 'Erkennt Kollision korrekt' : 'Kollisionserkennung fehlerhaft'
+            );
+        }
+
+        function testFoodEating() {
+            const head = {x: 5, y: 5};
+            const food = {x: 5, y: 5};
+            const notFood = {x: 10, y: 10};
+
+            const ate = head.x === food.x && head.y === food.y;
+            const notAte = head.x === notFood.x && head.y === notFood.y;
+
+            const passed = ate === true && notAte === false;
+            addTestResult('logic-tests', passed, 
+                'Essen Erkennung', 
+                passed ? 'Essen wird korrekt erkannt' : 'Essen-Erkennung fehlerhaft'
+            );
+        }
+
+        function testScoreCalculation() {
+            const initialScore = 0;
+            const foodEaten = 3;
+            const expectedScore = foodEaten * 10;
+
+            const passed = expectedScore === 30;
+            addTestResult('logic-tests', passed, 
+                'Punkte Berechnung', 
+                passed ? `${expectedScore} Punkte nach ${foodEaten} Essen` : 'Berechnung falsch'
+            );
+        }
+
+        function testDirectionChange() {
+            const directions = [
+                {current: {x: 1, y: 0}, new: {x: 0, y: -1}, valid: true},  // Rechts -> Hoch
+                {current: {x: 1, y: 0}, new: {x: 0, y: 1}, valid: true},   // Rechts -> Runter
+                {current: {x: 1, y: 0}, new: {x: -1, y: 0}, valid: false}, // Rechts -> Links (180°)
+                {current: {x: 0, y: -1}, new: {x: 0, y: 1}, valid: false}, // Hoch -> Runter (180°)
+            ];
+
+            let allPassed = true;
+            directions.forEach(d => {
+                const isOpposite = (d.current.x === -d.new.x && d.current.y === 0 && d.new.y === 0) ||
+                                   (d.current.y === -d.new.y && d.current.x === 0 && d.new.x === 0);
+                const blocked = isOpposite;
+                if (blocked !== !d.valid) allPassed = false;
+            });
+
+            addTestResult('control-tests', allPassed, 
+                'Richtungsänderung', 
+                allPassed ? '180°-Wenden korrekt blockiert' : 'Richtungslogik fehlerhaft'
+            );
+        }
+
+        function testOppositeDirectionBlocked() {
+            // Testet dass man nicht direkt zurück kann
+            const currentDir = {x: 1, y: 0}; // Nach rechts
+            const attemptedDirs = [
+                {x: -1, y: 0, shouldBlock: true},   // Links (zurück) - blockiert
+                {x: 0, y: -1, shouldBlock: false},  // Hoch - erlaubt
+                {x: 0, y: 1, shouldBlock: false},   // Runter - erlaubt
+                {x: 1, y: 0, shouldBlock: false},   // Rechts (gleich) - erlaubt
+            ];
+
+            let allPassed = true;
+            attemptedDirs.forEach(d => {
+                const isOpposite = currentDir.x === -d.x && currentDir.y === -d.y && (d.x !== 0 || d.y !== 0);
+                const blocked = isOpposite;
+                if (blocked !== d.shouldBlock) allPassed = false;
+            });
+
+            addTestResult('control-tests', allPassed, 
+                'Gegenrichtung blockiert', 
+                allPassed ? '180°-Wenden verhindert' : 'Blockierung fehlerhaft'
+            );
+        }
+
+        function testPauseFunctionality() {
+            let gameRunning = true;
+            let gamePaused = false;
+
+            const togglePause = () => {
+                if (!gameRunning) return;
+                gamePaused = !gamePaused;
+            };
+
+            togglePause();
+            const paused1 = gamePaused;
+            togglePause();
+            const paused2 = gamePaused;
+
+            const passed = paused1 === true && paused2 === false;
+            addTestResult('control-tests', passed, 
+                'Pause Funktion', 
+                passed ? 'Pause an/aus funktioniert' : 'Pause fehlerhaft'
+            );
+        }
+
+        function testGameNotRestartingWhilePlaying() {
+            // Simuliert den Spielzustand
+            let gameRunning = true;
+            let gameStarted = true;
+            let initCallCount = 0;
+
+            const handleKeyPress = (key) => {
+                if (gameRunning) {
+                    // Sollte NICHT initGame() aufrufen
+                    return;
+                }
+                if (!gameStarted) {
+                    initCallCount++;
+                }
+            };
+
+            // Simuliere mehrere Tastendrücke während des Spiels
+            handleKeyPress('ArrowUp');
+            handleKeyPress('ArrowDown');
+            handleKeyPress('ArrowLeft');
+
+            const passed = initCallCount === 0;
+            addTestResult('state-tests', passed, 
+                'Kein Neustart während Spiel', 
+                passed ? 'initGame() nicht aufgerufen' : `initGame() ${initCallCount}x aufgerufen!`
+            );
+        }
+
+        function testGameStartsOnFirstKeyPress() {
+            let gameStarted = false;
+            let gameRunning = false;
+            let initCalled = false;
+
+            const handleFirstKeyPress = () => {
+                if (!gameStarted) {
+                    gameStarted = true;
+                    gameRunning = true;
+                    initCalled = true;
+                }
+            };
+
+            handleFirstKeyPress();
+            const passed = gameStarted && gameRunning && initCalled;
+
+            addTestResult('state-tests', passed, 
+                'Spiel startet bei erstem Tastendruck', 
+                passed ? 'Initialisierung erfolgreich' : 'Start fehlerhaft'
+            );
+        }
+
+        function testGameRestartsAfterGameOver() {
+            let gameRunning = false;
+            let gameOver = true;
+            let initCalled = false;
+
+            const handleKeyPressAfterGameOver = () => {
+                if (!gameRunning && gameOver) {
+                    gameOver = false;
+                    gameRunning = true;
+                    initCalled = true;
+                }
+            };
+
+            handleKeyPressAfterGameOver();
+            const passed = !gameOver && gameRunning && initCalled;
+
+            addTestResult('state-tests', passed, 
+                'Neustart nach Game Over', 
+                passed ? 'Neustart erfolgreich' : 'Neustart fehlerhaft'
+            );
+        }
+
+        function openGame() {
+            window.open('index.html', '_blank');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "Qwen/Qwen3.5-397B-A17B",
+  "provider": {
+    "ionos": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "IONOS Cloud AI Model Hub",
+      "options": {
+        "baseURL": "https://openai.inference.de-txl.ionos.com/v1",
+        "apiKey": "{env:IONOS_KEY}"
+      },
+      "models": {
+        "Qwen/Qwen3.5-397B-A17B": {
+          "name": "Qwen3.5 397B A17B",
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 262144,
+            "output": 32768
+          }
+        },
+        "Qwen/Qwen3.8-27B": {
+          "name": "Qwen3.8 27B",
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 131072,
+            "output": 8192
+          }
+        },
+        "Qwen/Qwen3.5-9B": {
+          "name": "Qwen3.5 9B",
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 131072,
+            "output": 8192
+          }
+        },
+        "openai/gpt-oss-120b": {
+          "name": "GPT OSS 120B",
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 131072,
+            "output": 8192
+          }
+        },
+        "meta-llama/Llama-3.3-70B-Instruct": {
+          "name": "Llama 3.3 70B Instruct",
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 131072,
+            "output": 8192
+          }
+        },
+        "Qwen/Qwen3-Coder-Next": {
+          "name": "Qwen3 Coder Next",
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 131072,
+            "output": 8192
+          }
+        },
+        "black-forest-labs/FLUX.2-klein-4B": {
+          "name": "FLUX.2 klein 4B",
+          "tool_call": false,
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "image"
+            ]
+          }
+        },
+        "black-forest-labs/FLUX.1-schnell": {
+          "name": "FLUX.1 schnell",
+          "tool_call": false,
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "image"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
