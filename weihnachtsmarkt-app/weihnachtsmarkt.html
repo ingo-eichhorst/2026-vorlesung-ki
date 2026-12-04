@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weihnachtsmarkt am Marktplatz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Mountains+of+Christmas:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --deep-red: #8B1538;
+            --burgundy: #5C0E2F;
+            --gold: #D4AF37;
+            --warm-gold: #F4D06F;
+            --forest-green: #1B4D3E;
+            --cream: #FFF8F0;
+            --snow-white: #FFFFFF;
+            --night-blue: #0D1B2A;
+            --ember-orange: #E85D04;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: linear-gradient(180deg, var(--night-blue) 0%, var(--burgundy) 50%, var(--deep-red) 100%);
+            color: var(--cream);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Snowfall Animation */
+        .snow-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+            overflow: hidden;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            color: var(--snow-white);
+            font-size: 1em;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+            animation: fall linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            padding: 2rem;
+            background: 
+                radial-gradient(ellipse at 50% 30%, rgba(212, 175, 55, 0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(27, 77, 62, 0.4) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 70%, rgba(139, 21, 56, 0.3) 0%, transparent 50%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23D4AF37' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+        }
+
+        .christmas-ornament {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 2rem;
+            position: relative;
+            animation: swing 3s ease-in-out infinite;
+        }
+
+        .ornament-ball {
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle at 30% 30%, var(--warm-gold), var(--gold), var(--burgundy));
+            border-radius: 50%;
+            margin: 0 auto;
+            position: relative;
+            box-shadow: 
+                0 0 30px rgba(212, 175, 55, 0.5),
+                inset -10px -10px 20px rgba(0, 0, 0, 0.3),
+                inset 10px 10px 20px rgba(255, 255, 255, 0.3);
+        }
+
+        .ornament-cap {
+            width: 30px;
+            height: 25px;
+            background: linear-gradient(90deg, var(--gold), var(--warm-gold), var(--gold));
+            margin: 0 auto;
+            border-radius: 3px 3px 0 0;
+            position: relative;
+            top: -5px;
+        }
+
+        .ornament-string {
+            width: 2px;
+            height: 60px;
+            background: linear-gradient(180deg, var(--gold), transparent);
+            margin: 0 auto;
+        }
+
+        @keyframes swing {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        h1 {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: clamp(2.5rem, 8vw, 6rem);
+            font-weight: 900;
+            background: linear-gradient(180deg, var(--warm-gold) 0%, var(--gold) 50%, var(--warm-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 
+                0 0 40px rgba(212, 175, 55, 0.5),
+                0 0 80px rgba(212, 175, 55, 0.3);
+            letter-spacing: 0.1em;
+            margin-bottom: 1rem;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.5));
+            }
+            to {
+                filter: drop-shadow(0 0 40px rgba(212, 175, 55, 0.8));
+            }
+        }
+
+        .subtitle {
+            font-family: 'Mountains of Christmas', cursive;
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            font-weight: 700;
+            color: var(--cream);
+            letter-spacing: 0.2em;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .dates {
+            font-size: clamp(1rem, 2vw, 1.4rem);
+            color: var(--warm-gold);
+            margin-bottom: 3rem;
+            font-style: italic;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .scroll-text {
+            font-family: 'Mountains of Christmas', cursive;
+            font-size: 1rem;
+            letter-spacing: 0.1em;
+        }
+
+        .scroll-arrow {
+            width: 30px;
+            height: 30px;
+            border-right: 2px solid var(--gold);
+            border-bottom: 2px solid var(--gold);
+            transform: rotate(45deg);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* Decorative Divider */
+        .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem 2rem;
+            gap: 1rem;
+        }
+
+        .divider-line {
+            width: 100px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .divider-ornament {
+            font-size: 1.5rem;
+            color: var(--gold);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            text-align: center;
+            color: var(--warm-gold);
+            margin-bottom: 1rem;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+        }
+
+        .section-subtitle {
+            font-family: 'Mountains of Christmas', cursive;
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            text-align: center;
+            color: var(--cream);
+            opacity: 0.8;
+            margin-bottom: 4rem;
+            letter-spacing: 0.1em;
+        }
+
+        /* Stands Grid */
+        .stands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 2rem 0;
+        }
+
+        .stand-card {
+            background: linear-gradient(145deg, rgba(91, 14, 47, 0.6), rgba(27, 77, 62, 0.4));
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stand-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .stand-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--gold);
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.4),
+                0 0 60px rgba(212, 175, 55, 0.2);
+        }
+
+        .stand-card:hover::before {
+            opacity: 1;
+        }
+
+        .stand-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            display: block;
+            filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.5));
+        }
+
+        .stand-card h3 {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 1.5rem;
+            color: var(--warm-gold);
+            margin-bottom: 1rem;
+        }
+
+        .stand-card p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        /* Special Attractions */
+        .attractions {
+            background: linear-gradient(180deg, transparent, rgba(27, 77, 62, 0.3), transparent);
+        }
+
+        .attraction-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .attraction-item {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .attraction-circle {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 2rem;
+            border-radius: 50%;
+            background: linear-gradient(145deg, rgba(212, 175, 55, 0.2), rgba(139, 21, 56, 0.4));
+            border: 2px solid rgba(212, 175, 55, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            box-shadow: 
+                0 0 40px rgba(212, 175, 55, 0.3),
+                inset 0 0 40px rgba(212, 175, 55, 0.1);
+            transition: all 0.5s ease;
+        }
+
+        .attraction-item:hover .attraction-circle {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 
+                0 0 60px rgba(212, 175, 55, 0.5),
+                inset 0 0 60px rgba(212, 175, 55, 0.2);
+        }
+
+        .attraction-item h3 {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 1.4rem;
+            color: var(--warm-gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .attraction-item p {
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        /* Opening Hours */
+        .hours-section {
+            background: radial-gradient(ellipse at center, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+        }
+
+        .hours-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: linear-gradient(145deg, rgba(91, 14, 47, 0.5), rgba(13, 27, 42, 0.5));
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 20px;
+            padding: 3rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .hours-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            font-size: 1.1rem;
+        }
+
+        .hours-row:last-child {
+            border-bottom: none;
+        }
+
+        .hours-day {
+            font-weight: 600;
+            color: var(--cream);
+        }
+
+        .hours-time {
+            color: var(--warm-gold);
+            font-family: 'Mountains of Christmas', cursive;
+            font-size: 1.2rem;
+        }
+
+        .highlight-day {
+            background: rgba(212, 175, 55, 0.1);
+            margin: 0 -1rem;
+            padding: 1rem;
+            border-radius: 10px;
+        }
+
+        /* Map Section */
+        .map-section {
+            text-align: center;
+        }
+
+        .map-placeholder {
+            max-width: 800px;
+            margin: 0 auto;
+            aspect-ratio: 16/10;
+            background: linear-gradient(145deg, rgba(27, 77, 62, 0.4), rgba(13, 27, 42, 0.6));
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .map-placeholder::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 40px,
+                    rgba(212, 175, 55, 0.05) 40px,
+                    rgba(212, 175, 55, 0.05) 41px
+                ),
+                repeating-linear-gradient(
+                    90deg,
+                    transparent,
+                    transparent 40px,
+                    rgba(212, 175, 55, 0.05) 40px,
+                    rgba(212, 175, 55, 0.05) 41px
+                );
+        }
+
+        .map-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.7;
+        }
+
+        .map-text {
+            font-family: 'Mountains of Christmas', cursive;
+            font-size: 1.3rem;
+            color: var(--warm-gold);
+            opacity: 0.8;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(180deg, transparent, rgba(13, 27, 42, 0.8));
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .footer-ornaments {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            letter-spacing: 1rem;
+        }
+
+        footer p {
+            opacity: 0.7;
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        .social-links {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .social-link {
+            color: var(--warm-gold);
+            text-decoration: none;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            opacity: 0.8;
+        }
+
+        .social-link:hover {
+            opacity: 1;
+            transform: scale(1.2);
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+
+        /* Light Strings Decoration */
+        .light-string {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .light-bulb {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            animation: twinkle 1.5s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.4; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 1rem;
+            }
+
+            .stand-card {
+                padding: 2rem;
+            }
+
+            .hours-container {
+                padding: 2rem 1.5rem;
+            }
+
+            .hours-row {
+                font-size: 1rem;
+            }
+        }
+
+        /* Fairy Lights Border */
+        .fairy-lights {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, 
+                var(--gold) 0%, 
+                var(--warm-gold) 10%, 
+                var(--ember-orange) 20%, 
+                var(--forest-green) 30%,
+                var(--deep-red) 40%,
+                var(--burgundy) 50%,
+                var(--deep-red) 60%,
+                var(--forest-green) 70%,
+                var(--ember-orange) 80%,
+                var(--warm-gold) 90%,
+                var(--gold) 100%
+            );
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+            z-index: 1001;
+        }
+
+        .fairy-lights-bottom {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, 
+                var(--gold) 0%, 
+                var(--warm-gold) 10%, 
+                var(--ember-orange) 20%, 
+                var(--forest-green) 30%,
+                var(--deep-red) 40%,
+                var(--burgundy) 50%,
+                var(--deep-red) 60%,
+                var(--forest-green) 70%,
+                var(--ember-orange) 80%,
+                var(--warm-gold) 90%,
+                var(--gold) 100%
+            );
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+            z-index: 1001;
+        }
+    </style>
+</head>
+<body>
+    <!-- Snowfall Container -->
+    <div class="snow-container" id="snowContainer"></div>
+
+    <!-- Fairy Lights -->
+    <div class="fairy-lights"></div>
+    <div class="fairy-lights-bottom"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="christmas-ornament">
+                <div class="ornament-string"></div>
+                <div class="ornament-cap"></div>
+                <div class="ornament-ball"></div>
+            </div>
+            <h1>Weihnachtsmarkt</h1>
+            <p class="subtitle">Am Historischen Marktplatz</p>
+            <p class="dates">25. November 2026 — 23. Dezember 2026</p>
+        </div>
+        <div class="scroll-indicator">
+            <span class="scroll-text">Entdecken</span>
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- Decorative Divider -->
+    <div class="divider">
+        <div class="divider-line"></div>
+        <span class="divider-ornament">❄</span>
+        <div class="divider-line"></div>
+    </div>
+
+    <!-- Stands Section -->
+    <section id="staende">
+        <h2 class="section-title">Unsere Stände</h2>
+        <p class="section-subtitle">Handwerk, Genuss & Weihnachtliches</p>
+        
+        <div class="stands-grid">
+            <div class="stand-card">
+                <span class="stand-icon">🍷</span>
+                <h3>Glühwein & Punsch</h3>
+                <p>Wärmender Glühwein nach traditionellem Rezept, Kinderpunsch und exotische Teespezialitäten</p>
+            </div>
+            <div class="stand-card">
+                <span class="stand-icon">🥨</span>
+                <h3>Gebrannte Mandeln</h3>
+                <p>Frisch gebrannte Mandeln, gebrannte Cashews und süße Leckereien vom Jahrmarkt</p>
+            </div>
+            <div class="stand-card">
+                <span class="stand-icon">🎄</span>
+                <h3>Handgefertigter Schmuck</h3>
+                <p>Einzigartige Weihnachtsbaumschmuckstücke aus Glas, Holz und Metall</p>
+            </div>
+            <div class="stand-card">
+                <span class="stand-icon">🧶</span>
+                <h3>Strickwaren & Wolle</h3>
+                <p>Handgestrickte Mützen, Schals und Handschuhe aus regionaler Wolle</p>
+            </div>
+            <div class="stand-card">
+                <span class="stand-icon">🕯️</span>
+                <h3>Kerzen & Lichter</h3>
+                <p>Handgegossene Bienenwachskerzen und adventliche Dekorationen</p>
+            </div>
+            <div class="stand-card">
+                <span class="stand-icon">🍯</span>
+                <h3>Honig & Süßes</h3>
+                <p>Regionaler Imkerhonig, Konfitüren und selbstgemachte Süßigkeiten</p>
+            </div>
+            <div class="stand-card">
+                <span class="stand-icon">🎁</span>
+                <h3>Geschenkboutique</h3>
+                <p>Ausgewählte Geschenkideen, Karten und liebevoll verpackte Überraschungen</p>
+            </div>
+            <div class="stand-card">
+                <span class="stand-icon">🧸</span>
+                <h3>Spielzeug & Kinder</h3>
+                <p>Holzspielzeug, Puppen und Kinderbekleidung von lokalen Künstlern</p>
+            </div>
+            <div class="stand-card">
+                <span class="stand-icon">🌲</span>
+                <h3>Adventskränze</h3>
+                <p>Frisch gebundene Adventskränze, Türkränze und saisonale Floristik</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Decorative Divider -->
+    <div class="divider">
+        <div class="divider-line"></div>
+        <span class="divider-ornament">⭐</span>
+        <div class="divider-line"></div>
+    </div>
+
+    <!-- Attractions Section -->
+    <section class="attractions" id="attraktionen">
+        <h2 class="section-title">Besondere Attraktionen</h2>
+        <p class="section-subtitle">Erlebnisse für Groß und Klein</p>
+        
+        <div class="attraction-showcase">
+            <div class="attraction-item">
+                <div class="attraction-circle">🎠</div>
+                <h3>Historisches Karussell</h3>
+                <p>Ein wunderschönes Vintage-Karussell von 1920 für Kinder und Erwachsene</p>
+            </div>
+            <div class="attraction-item">
+                <div class="attraction-circle">🎅</div>
+                <h3>Die Weihnachtsmann-Werkstatt</h3>
+                <p>Täglich um 16 Uhr: Geschichten und Wünsche beim Weihnachtsmann</p>
+            </div>
+            <div class="attraction-item">
+                <div class="attraction-circle">🎵</div>
+                <h3>Adventskonzerte</h3>
+                <p>Wochenendliche Konzerte lokaler Chöre und Musikgruppen</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Opening Hours Section -->
+    <section class="hours-section" id="oeffnungszeiten">
+        <h2 class="section-title">Öffnungszeiten</h2>
+        <p class="section-subtitle">Wann wir für Sie da sind</p>
+        
+        <div class="hours-container">
+            <div class="hours-row">
+                <span class="hours-day">Montag - Donnerstag</span>
+                <span class="hours-time">11:00 - 21:00 Uhr</span>
+            </div>
+            <div class="hours-row">
+                <span class="hours-day">Freitag</span>
+                <span class="hours-time">11:00 - 22:00 Uhr</span>
+            </div>
+            <div class="hours-row highlight-day">
+                <span class="hours-day">Samstag</span>
+                <span class="hours-time">10:00 - 22:00 Uhr</span>
+            </div>
+            <div class="hours-row highlight-day">
+                <span class="hours-day">Sonntag</span>
+                <span class="hours-time">12:00 - 21:00 Uhr</span>
+            </div>
+            <div class="hours-row">
+                <span class="hours-day">24. Dezember</span>
+                <span class="hours-time">10:00 - 14:00 Uhr</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section" id="anfahrt">
+        <h2 class="section-title">Anfahrt & Lage</h2>
+        <p class="section-subtitle">So finden Sie uns</p>
+        
+        <div class="map-placeholder">
+            <span class="map-icon">📍</span>
+            <p class="map-text">Historischer Marktplatz<br>Marktplatz 1, 12345 Musterstadt</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-ornaments">🎄 ⭐ 🕯️ 🎁 🔔</div>
+        <p>
+            Weihnachtsmarkt am Historischen Marktplatz<br>
+            Ein Fest der Gemütlichkeit und Tradition<br>
+            <br>
+            Für Fragen und Anregungen kontaktieren Sie uns gerne
+        </p>
+        <div class="social-links">
+            <a href="#" class="social-link">📘</a>
+            <a href="#" class="social-link">📸</a>
+            <a href="#" class="social-link">🐦</a>
+        </div>
+    </footer>
+
+    <script>
+        // Snowfall Effect
+        function createSnowflake() {
+            const snowContainer = document.getElementById('snowContainer');
+            const snowflake = document.createElement('div');
+            snowflake.className = 'snowflake';
+            snowflake.innerHTML = '❄';
+            snowflake.style.left = Math.random() * 100 + '%';
+            snowflake.style.animationDuration = (Math.random() * 3 + 5) + 's';
+            snowflake.style.fontSize = (Math.random() * 10 + 10) + 'px';
+            snowflake.style.opacity = Math.random() * 0.5 + 0.3;
+            
+            snowContainer.appendChild(snowflake);
+            
+            setTimeout(() => {
+                snowflake.remove();
+            }, 8000);
+        }
+
+        // Create snowflakes continuously
+        setInterval(createSnowflake, 100);
+
+        // Create initial batch of snowflakes
+        for (let i = 0; i < 50; i++) {
+            setTimeout(createSnowflake, Math.random() * 5000);
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards and sections
+        document.querySelectorAll('.stand-card, .attraction-item, .hours-container').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Twinkling light bulbs on fairy lights
+        function createLightBulbs() {
+            const fairyLights = document.querySelector('.fairy-lights');
+            const numBulbs = Math.floor(window.innerWidth / 30);
+            
+            for (let i = 0; i < numBulbs; i++) {
+                const bulb = document.createElement('div');
+                bulb.className = 'light-bulb';
+                bulb.style.left = (i * 30 + 15) + 'px';
+                bulb.style.top = '2px';
+                bulb.style.backgroundColor = [
+                    '#D4AF37', '#F4D06F', '#E85D04', '#1B4D3E', '#8B1538'
+                ][Math.floor(Math.random() * 5)];
+                bulb.style.animationDelay = (Math.random() * 1.5) + 's';
+                bulb.style.boxShadow = `0 0 10px ${bulb.style.backgroundColor}`;
+                fairyLights.appendChild(bulb);
+            }
+        }
+
+        createLightBulbs();
+
+        // Parallax effect on scroll
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const heroContent = document.querySelector('.hero-content');
+            if (heroContent) {
+                heroContent.style.transform = `translateY(${scrolled * 0.3}px)`;
+                heroContent.style.opacity = 1 - (scrolled / 700);
+            }
+        });
+    </script>
+</body>
+</html>
