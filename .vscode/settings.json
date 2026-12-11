@@ -1,2 +1,9 @@
 {
+    "workbench.colorCustomizations": {
+        "modernPanel.border": "#34C759",
+        "panel.border": "#34C759",
+        "panelTitle.activeBorder": "#34C759",
+        "terminal.tab.activeBorder": "#34C759",
+        "terminal.border": "#34C759"
+    }
 }
